@@ -1,9 +1,18 @@
 # Contributing
 
-Open pull requests against `dev`. Describe the problem, the behavior that
-changes for MCP clients and how you verified it. Use synthetic data; never
-include API keys or customer datasets. Security reports go through
-[SECURITY.md](SECURITY.md).
+This repository publishes the source of the Spavik MCP server. The Spavik team
+develops and operates it: the hosted server at `https://mcp.spavik.co/mcp` runs
+the tagged source on `main`. We do not accept pull requests.
+
+Issues are welcome: bug reports, feature requests, tool descriptions that
+mislead an agent, documentation fixes. We read every issue and ship the fixes
+in a release. When you open one, include the server version (`/health`), the
+MCP client you use, the tool and arguments with synthetic data, and the error
+code and request ID if there is one. Never include API keys or customer
+datasets. Security vulnerabilities go through [SECURITY.md](SECURITY.md), not
+public issues.
+
+## How the code is maintained
 
 The server stays a thin layer over the Spavik REST API v1: no business logic,
 no database, no credential storage. Everything the model reads (tool

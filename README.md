@@ -365,14 +365,15 @@ Build-backend constraints in `pyproject.toml` must be updated together with
 their matching lock entries. CI audits the installed dependencies without
 ignoring advisories. No automatic deployment or publication is configured.
 
-GitHub Actions runs the tests and the audit on pushes, pull requests and every
-Monday; Dependabot proposes dependency and action updates on `dev`. Review
-Docker digest updates alongside dependency updates.
+GitHub Actions runs the tests, the audit and the image build on every push to
+`main` and every Monday. The maintainers update dependencies and Docker digests
+together, and review major upgrades separately.
 
 ## Contributing and security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as
-described in [SECURITY.md](SECURITY.md).
+This repository shows the source of the hosted server. Issues are welcome;
+pull requests are not accepted, see [CONTRIBUTING.md](CONTRIBUTING.md). Report
+vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
