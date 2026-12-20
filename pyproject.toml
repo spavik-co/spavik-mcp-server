@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spavik-mcp"
+version = "0.6.0"
+description = "Spavik remote MCP server: the thirteen engine tools, over Streamable HTTP."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["httpx>=0.24", "mcp>=2.2", "pydantic>=2", "uvicorn>=0.30", "starlette>=1.8,<2"]
+
+[project.scripts]
+spavik-mcp-http = "spavik_mcp.http:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spavik_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = ["pip-audit==2.10.1", "hatchling==1.32.4"]
+
+[tool.uv]
+required-version = "==0.13.6"
+# Isolated PEP 517 builds use the same reviewed backend and transitives.
+build-constraint-dependencies = [
+  "hatchling==1.32.4", "packaging==26.3", "pathspec==1.1.1",
+  "pluggy==1.7.0", "tomlkit==0.15.2", "trove-classifiers==2026.9.21.13",
+]
