@@ -1,6 +1,6 @@
 # Security policy
 
-Please report suspected vulnerabilities privately to **admin@spavik.co**.
+Please report suspected vulnerabilities privately to **hi@spavik.co**.
 Include the server version (`/health` or `serverInfo.version`), a minimal
 reproduction and the potential impact. Do not include API keys, customer data
 or other secrets in public issues.
